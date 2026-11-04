@@ -21,16 +21,16 @@
 ### Lecture 02: Linux Environment & File System Navigation [Hoang – 23/09/2026]
 
 - Quizzes and homework: [Colab Notebook](https://colab.research.google.com/drive/1o2I1QGWwUN1RRgI10lGKkfgZSZpBuOEP?usp=sharing).
-- [Lecture slides](https://ht2905.github.io/spatial-transcriptomics-course-2026-lecture-slides/lecture-02/).
+- [Lecture slides](https://ht2905.github.io/fcwt-2026-lecture-slides/lecture-02/).
 - [Youtube recording](https://www.youtube.com/live/icM90av_Bzo?si=N4AjJpTIJwpXuU3e).
 - Study notes: [`lecture-02_study-notes`](./lecture-02/lecture-02_study-notes.md).
 
 ### Lecture 04: Text Stream Processing & Pipeline Automation [Hoang – 30/09/2026]
 
 - Quizzes and homework: [Colab Notebook](https://colab.research.google.com/drive/1UNHppp8ae7l1IPzVrL5NSorNyxvtUZgx?usp=sharing).
-- [Lecture slides](https://ht2905.github.io/spatial-transcriptomics-course-2026-lecture-slides/lecture-04).
+- [Lecture slides](https://ht2905.github.io/fcwt-2026-lecture-slides/lecture-04/).
 - [Youtube recording](https://www.youtube.com/live/eahKvEfOgLk?si=4jjvIdzO6q3iKriU).
-- Study notes: To be added.
+- Study notes: [`lecture-04_study-notes`](./lecture-04/lecture-04_study-notes.md).
 - The GTF file used in the lecture's opening problem: [`gencode_subset.gtf`](lecture-04/rnaseq_project/annotation/gencode_subset.gtf).
 
 ### Lecture 05: R Programming Fundamentals – Core Syntax, Data Types & Computational Logic [Phong – 07/10/2026]
