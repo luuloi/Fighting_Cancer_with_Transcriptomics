@@ -103,6 +103,13 @@
   - [Part 2](https://www.youtube.com/live/oVkNUDqU1PU?si=8GL1u71SpoPKqebn).
 - Study notes: [`lecture-08_study-notes`](./lecture-08/lecture-08_study-notes.md).
 
+### Lecture 09: R Graphics & Statistics – Descriptive Statistics, Distribution, p-value, Test Selection, Correlation & Regression [Phong – 07/11/2026]
+
+- Youtube recording:
+  - [Part 1](https://www.youtube.com/live/yXkIzfEs1Ss).
+  - [Part 2](https://www.youtube.com/live/S7BT0Wv4vig).
+- Study notes: [`lecture-09_study-notes`](./lecture-09/lecture-09_study-notes.md).
+
 ## MODULE III: Introduction to Single-cell RNA-seq
 
 ## MODULE IV: Intronduction to Spatial Transcriptomics
