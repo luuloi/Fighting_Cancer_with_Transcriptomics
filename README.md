@@ -56,6 +56,28 @@
 - [Youtube recording](https://www.youtube.com/live/nD-u2-YFVDM?si=UcK8QuFnZ3tE76wf).
 - Study notes: [`lecture-06_study-notes`](./lecture-06/lecture-06_study-notes.md).
 
+### Lecture 09: R Graphics & Statistics – Descriptive Statistics, Distribution, p-value, Test Selection, Correlation & Regression [Phong – 07/11/2026]
+
+- Youtube recording:
+  - [Part 1](https://www.youtube.com/live/yXkIzfEs1Ss).
+  - [Part 2](https://www.youtube.com/live/S7BT0Wv4vig).
+- Study notes: [`lecture-09_study-notes`](./lecture-09/lecture-09_study-notes.md).
+
+### Lecture 09: R Graphics & Statistics – Descriptive Statistics, Distribution, p-value, Test Selection, Correlation & Regression (Part 3) [Phong – 11/11/2026]
+
+- Lecture slides: [L09 slides](https://mashxp.github.io/Spatial_Transcriptomics_Course/FCWT_2026/lecture-09/lecture-09_slides.html).
+- Youtube recording:
+  - [Part 3](https://www.youtube.com/live/o5uGesIH_rI?si=bmZ_7ZNRMJRZNozG).
+- Study notes: [`lecture-09_study-notes`](./lecture-09/lecture-09_study-notes.md).
+
+### Lecture 10: Good Coding Practices, Version Control & Environments – From Spaghetti Code to Reproducible Work [Phong – 11/11/2026]
+
+- Quizzes and homework: [Colab Notebook](https://colab.research.google.com/drive/1cFqsV019-grnp-YLH4FH0pX4sUd6nf15?usp=sharing).
+- [Lecture slides](https://mashxp.github.io/Spatial_Transcriptomics_Course/FCWT_2026/lecture-10/lecture-10_slides.html).
+- Demo pipeline: [FCWT_2026/lecture-10/demo](https://github.com/MashXP/Spatial_Transcriptomics_Course/tree/master/FCWT_2026/lecture-10/demo).
+- [Youtube recording](https://www.youtube.com/live/-fpCatdm0I4?si=IX4rToWK6V_EbwzG).
+- Study notes: [`lecture-10_study-notes`](./lecture-10/lecture-10_study-notes.md).
+
 
 ## MODULE II: Introduction to Bulk RNA-seq
 
@@ -102,13 +124,6 @@
   - [Part 1](https://youtu.be/YpvOTaNcEzw?si=XvKusKP2Kxlg9avW).
   - [Part 2](https://www.youtube.com/live/oVkNUDqU1PU?si=8GL1u71SpoPKqebn).
 - Study notes: [`lecture-08_study-notes`](./lecture-08/lecture-08_study-notes.md).
-
-### Lecture 09: R Graphics & Statistics – Descriptive Statistics, Distribution, p-value, Test Selection, Correlation & Regression [Phong – 07/11/2026]
-
-- Youtube recording:
-  - [Part 1](https://www.youtube.com/live/yXkIzfEs1Ss).
-  - [Part 2](https://www.youtube.com/live/S7BT0Wv4vig).
-- Study notes: [`lecture-09_study-notes`](./lecture-09/lecture-09_study-notes.md).
 
 ## MODULE III: Introduction to Single-cell RNA-seq
 

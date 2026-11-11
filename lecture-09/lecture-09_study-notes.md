@@ -2,15 +2,18 @@
 
 ## BÀI 09: THỐNG KÊ CHO phiRNA-SEQ — MÔ TẢ DỮ LIỆU, PHÂN PHỐI, p-VALUE, CHỌN TEST, CORRELATION & REGRESSION
 
-*(R Graphics and Statistics — Phần 1 & Phần 2)*
+*(R Graphics and Statistics — Phần 1, 2 & 3)*
 
 - **Link bài giảng (YouTube):**
   - [Part 1](https://www.youtube.com/live/yXkIzfEs1Ss)
   - [Part 2](https://www.youtube.com/live/S7BT0Wv4vig)
-- **Giảng viên:** Đinh Chấn Phong — 07/11/2026
+  - [Part 3](https://www.youtube.com/live/o5uGesIH_rI?si=8Pderd7ME-nc8wTB)
+- **Link slide:** [lecture-09_slides](https://mashxp.github.io/Spatial_Transcriptomics_Course/FCWT_2026/lecture-09/lecture-09_slides.html)
+- **Link notebook thực hành (Colab):** [lecture-09_r_statistics_graphics_practice.ipynb](https://colab.research.google.com/drive/1cFqsV019-grnp-YLH4FH0pX4sUd6nf15?usp=sharing) ([local](./lecture-09_r_statistics_graphics_practice.ipynb))
+- **Giảng viên:** Đinh Chấn Phong — 07/11/2026 (Part 1–2) · 11/11/2026 (Part 3)
 
 > [!TIP]
-> **Phạm vi bài này:** Bài 08 kết thúc bằng **count matrix** (đầu vào của DESeq2/limma). Bài 09 trả lời câu hỏi căn bản hơn mọi con số: **con số này có ý nghĩa gì chưa, và ý nghĩa đến từ đâu**. Lộ trình: **Describe** (mean, median, quartiles, variance, SD) → **Observe shape** (Normal hay lệch) → **Chọn test** (t-test / Wilcoxon / paired / ANOVA / Kruskal–Wallis / chi-square / Fisher) → **Đọc p-value** → **P-adjust** (Bonferroni, Benjamini–Hochberg) → **Correlation & Regression**. Tuần sau sẽ là phần **vẽ figure** để biểu diễn đúng các kết quả này.
+> **Phạm vi bài này:** Bài 08 kết thúc bằng **count matrix** (đầu vào của DESeq2/limma). Bài 09 trả lời câu hỏi căn bản hơn mọi con số: **con số này có ý nghĩa gì chưa, và ý nghĩa đến từ đâu**. Lộ trình: **Describe** (mean, median, quartiles, variance, SD) → **Observe shape** (Normal hay lệch) → **Chọn test** (t-test / Wilcoxon / paired / ANOVA / Kruskal–Wallis / chi-square / Fisher) → **Đọc p-value** → **P-adjust** (Bonferroni, Benjamini–Hochberg) → **Correlation & Regression** → **Figure** (Part 3: biến các kết quả thống kê thành hình — ggplot2, volcano, heatmap, `ggsave` — để reviewer đọc được ý nghĩa đó).
 
 ---
 
@@ -63,6 +66,29 @@
 | **effect size** | kích thước hiệu ứng | Độ lớn của khác biệt, không phải chỉ độ lớn p-value |
 | **no evidence of difference** | không có bằng chứng khác biệt | Cách đọc đúng khi p lớn; **khác** với "hai nhóm giống nhau" |
 | **Colab** | Google Colab | Môi trường chạy bài tập R ở cuối bài |
+| **figure** | hình / biểu đồ | Kết quả thống kê trình bày bằng hình; reviewer đọc **figure trước** rồi mới đọc data |
+| **ggplot2** | thư viện vẽ figure trong R | Vẽ bằng code: `aes()` (mapping) + `geom_*()` (loại hình) + `scale_*()`, `coord_*()`, `facet_*()`, `theme_*()` |
+| **long format (dạng dài)** | dữ liệu dạng dài | Mỗi dòng một quan sát: gene × sample × TPM. ggplot2 cần dữ liệu dạng dài |
+| **mapping (`aes()`)** | ánh xạ dữ liệu → hình | Gán cột dữ liệu cho `x`, `y`, `fill`, màu, kích cỡ |
+| **geom** | hình học | `geom_col()` (bar), `geom_point()` (scatter), `geom_boxplot()`, `geom_tile()` (heatmap) |
+| **facet** | tách panel | Vẽ mỗi gene một panel riêng → thấy pattern từng gene ngay trong một hình |
+| **boxplot** | biểu đồ hộp | Min, Q1, median, Q3, Max + outlier; tốt cho so sánh 2 nhóm |
+| **error bar** | thanh sai số | Chỉ độ rộng (SD/SE) đi kèm mean; chuẩn khi so sánh 2 nhóm nhỏ |
+| **volcano plot** | biểu đồ núi lửa | x = log2FC, y = −log10 p; điểm đỏ = p < 0.05 **và** log2FC đủ lớn; chuẩn cho 2,000 gene |
+| **log2FC (log2 fold change)** | thay đổi biểu hiện (log2) | Hướng và độ lớn tăng/giảm giữa tumor và control |
+| **−log10 p** | p-scale trên trục Y | p càng nhỏ → điểm càng cao; giúp p rất nhỏ nhìn được |
+| **heatmap** | bản nhiệt | Màu = độ biểu hiện per sample; thấy pattern gene × sample trong một hình |
+| **stacked bar** | biểu đồ cột chồng | Nhiều segment chồng lên nhau; **không** tối ưu cho 2,000 gene |
+| **Venn diagram** | biểu đồ Venn | Giao giữa các nhóm gene; chỉ dùng khi số nhóm nhỏ |
+| **UMAP / t-SNE** | giảm chiều | Mỗi điểm một cell/spot; cluster tách thành islands; phần của Đức Anh |
+| **correlation matrix** | ma trận tương quan | Lưới các cặp gene, màu = hệ số tương quan (heatmap của `cor()`) |
+| **spot map** | bản-spot | Vị trí spot trên mô — phần spatial của phiRNA-seq |
+| **theme** | chủ đề giao diện | `theme_minimal()`, đổi label, in đậm, canh giữa — chuẩn cho figure xuất bản |
+| **`ggsave()`** | lưu figure bằng code | width/height theo inch, dpi; mỗi lần chạy code là figure được lưu lại |
+| **vector (PDF) vs raster (PNG)** | định dạng file hình | PDF zoom không bể (publication); PNG dễ xem, up slides (dpi 72–300) |
+| **dpi** | điểm ảnh mỗi inch | 300 cho publication, 72 cho slides; PNG thấp dpi → bể khi zoom |
+| **ylim** | giới hạn trục Y | Kéo hẹp trục làm khác biệt trông "ăn gian" — bẫy figure phổ biến |
+| **colorblind-safe** | an toàn cho người mù màu | Không chỉ dựa vào red/green; thêm shape/label |
 
 ---
 
@@ -467,6 +493,166 @@ summary(fit)
 - **Tuần sau**: cách **biểu diễn data trên figure** — cách viết/cách vẽ để reviewer và đồng nghiệp hiểu data.
 - **Clustering + PCA** phần của **Đức Anh**.
 
+> [!NOTE]
+> **Part 3 chính là bước Plot của lộ trình II.2.** Part 1–2 dừng ở con số; Part 3 trả lời bước cuối — biến các kết quả đã kiểm định thành figure, và quay lại bước **Observe** (vẽ là cách nhanh nhất để *thấy* phân phối).
+
+### II.18 Từ p-value tới figure — mục tiêu Part 3
+
+Part 1–2 đã xong chuỗi: **mean/min/SD/variance** → **Shapiro–Wilk** (hình dạng: normal — hình chuông — hay skew lệch trái/phải) → **chọn test** theo số nhóm (t-test, ANOVA, Wilcoxon, Kruskal–Wallis) → **p-value** → **p-adjust toàn cục** bằng Benjamini–Hochberg ra **FDR** (tránh ăn "fluke", vì data extreme dễ cho p đẹp) → **correlation** (Pearson/Spearman, slope, fit, R²) để xem gene A tăng thì gene B có tăng theo không.
+
+Câu hỏi Part 3 đặt ra: **có hết p-value rồi, giờ làm gì?**
+
+Bảng 20,000 gene quăng ra cho cả lớp xem → **chỉ thấy số**, không hình dung được gì: "gene này TPM nhiều hơn control", "gấp bao nhiêu lần", đưa cho reviewer thì reviewer cũng chịu.
+
+→ Phải **trực quan hoá** bằng figure. Đưa lên heatmap: **số càng cao, màu càng đậm** → thấy ngay gene nào tăng trong tumor, gene nào giảm trong tumor. Gene **GAPDH** cao ở **cả hai** nhóm → **housekeeping gene** (gene nào cũng có nó).
+
+> [!IMPORTANT]
+> **Mục tiêu cuối không phải p-value.** p-value là kết luận của mình; figure là cách **giải thích cho người khác hiểu**. Thống kê cho mình thấy *có gì đó di chuyển*; figure cho mình *nhìn thấy toàn cảnh*.
+
+Cả figure heatmap đó làm **bằng code** — một đoạn code chạy ra đúng hình đó.
+
+### II.19 5 ưu điểm của figure viết bằng code
+
+Vẽ tay (mở Canva, vẽ từng khung, copy gene, copy color, đổi màu) với bảng 20,000 gene là bất khả. Code có 5 ưu điểm:
+
+| Ưu điểm | Ý nghĩa |
+| :--- | :--- |
+| **Repeatable** | Quăng script vào data khác → ra y chang figure, y chang màu |
+| **Editable** | Vẫn sửa được: chữ đen trên nền tối → đổi chữ trắng; sửa **toàn bộ** panel màu tối thành chữ trắng bằng code, không phải bằng chuột |
+| **Scalable** | 20,000 gene — không ai vẽ 20,000 cái khung bằng tay |
+| **Đồng style** | Toàn bộ gene cùng một style, cùng một quy tắc màu |
+| **Một file** | Figure được lưu trữ trong **một file code** |
+
+> [!NOTE]
+> **Edit làm giảm repeatable.** Sửa tay một figure thì mất tính "rerun ra y chang". Sửa bằng code thì giữ được cả hai.
+
+### II.20 Ba câu hỏi trước khi vẽ — và quy tắc "phải đọc code"
+
+Trước khi vẽ, đặt ba câu hỏi như câu hỏi nghiên cứu:
+
+1. **Data của mình là gì?** — số liên tục (continuous), số nguyên, label?
+2. **Mình vẽ biểu đồ gì?** — điểm, đường, cột, hộp?
+3. **Data đó nằm ở đâu?** — cột x là cột nào, cột y là cột nào, màu thế nào, kích cỡ ra sao?
+
+Không cần nhớ hết cú pháp: **nhờ AI viết code**. Nhưng nhờ AI = giao trách nhiệm cho AI → **phải biết mỗi dòng code viết ra làm gì**, phải biết đọc syntax để **kiểm soát** nó.
+
+> [!WARNING]
+> **AI làm bậy thì mình coi như cũng làm bậy — do quản lý kém.** Thầy nhắc ba lần: **phải đọc code**. Vẽ figure đẹp cần hai bước: (1) **viết ra bằng lời** mình cần gì (biểu đồ cột, gene nào, màu đỏ/cam/xanh), (2) đưa AI viết, rồi **ngó lại code** để AI không "ngáo" ra figure tai nát.
+
+### II.21 Catalogue biểu đồ — mỗi loại có một chức năng riêng
+
+Demo trên base R: `plot(1:5, c(2, 4, 6, 8, 10), type = "b")` — xóa `type = "b"` → **mất đường**, còn điểm; đổi y thành 20 → đường **nhảy lên 20**; đổi `type` thành `"o"` → chỉ điểm. Code vẽ ra hình theo đúng dữ liệu gõ vào.
+
+| Biểu đồ | Chức năng — câu hỏi nó trả lời |
+| :--- | :--- |
+| **scatter** | Điểm: liên quan giữa điểm và **độ biểu hiện**; gene biểu hiện bao nhiêu ở điểm 1, điểm 2… |
+| **line** | Đường: **trend** của dữ liệu (`type = "b"` = điểm + đường) |
+| **bar plot** | **Số lượng**: n, mean, median — bao nhiêu gene trung bình trong control, trong tumor |
+| **boxplot + error bar** | Data **tập trung ở vùng nào** + **outlier**; error bar = **khoảng tin cậy** (độ cao error bar cho biết data thực sự có thể nằm ở đâu); min, **median = vạch đen**, vùng xám |
+| **histogram** | **Tần suất / phân phối**: gene xuất hiện mấy lần, khoảng nào nhiều hơn (đỉnh nhô lên) |
+| **density / ridgeline** | Giống histogram nhưng **mịn, nhuyễn** hơn |
+| **dot plot** | Chỉ chấm — scatter đơn giản |
+| **violin** | Dot plot "tiến hoá" — có thêm **density** của distribution gắn vào |
+| **stacked bar** | Cột chồng: **thành phần %** trong mỗi group (bao nhiêu phần immune, bao nhiêu phần stroma trong tumor) |
+| **Venn diagram** | **Giao nhau**: tumor có 240 gene, control có 180 gene → overlap 78 + 12 là bao nhiêu |
+| **UMAP / t-SNE** | **Phân loại**: data cụm lại thế nào, cluster tách ra — chỉ để phân loại |
+| **correlation matrix** | Ma trận liên quan: gene này tăng thì gene kia có tăng không, p-value giữa các cặp gene |
+| **spot map** | Vị trí spot trên mô: chấm **càng xanh đậm = gene càng nhiều** (ví dụ MYOFib) → thấy vùng gene tăng mạnh |
+| **volcano plot** | **Effect size**: x = log2FC (**âm = downregulated**, dương = upregulated), y = p / −log10 p |
+| **heatmap** | **Biểu hiện theo cụm**: chỗ nào "nóng" → màu càng đậm; cụm gene tumor đậm, control nhạt → thấy hai bên khác nhau |
+
+> [!NOTE]
+> Part 3 chỉ cần hiểu **mỗi biểu đồ dùng để làm gì**, không cần hiểu sâu ý nghĩa sinh học của từng loại.
+
+### II.22 Quiz chọn biểu đồ — chọn theo **mục đích**
+
+| Tình huống | Đáp án | Lý do trong lớp |
+| :--- | :--- | :--- |
+| **So sánh giữa 2 nhóm** (tumor vs control) | **boxplot + error bar** | Bạn **Đăng** trả lời đúng: mục đích là **so sánh** → boxplot tốt hơn; có outlier và error bar. Reading: data tập trung trong vùng box, min/median nằm ngay khúc đó, lâu lâu có điểm rơi dưới |
+| **2,000 gene, chỉ cần log2FC + FDR của mỗi gene** | **volcano plot** (không phải stacked bar) | Stacked bar dùng cho **thành phần** (% immune/stroma trong mỗi group) — ở đây không có thành phần nào để xem. Mỗi gene là một chấm → volcano cho biết gene nằm ở đâu |
+| **Độ biểu hiện của mỗi gene cho từng sample** | **heatmap** (không phải volcano, không phải violin, không phải Venn) | Màu = mức biểu hiện per sample: 3 chấm nhạt nhất, 4,4xx đậm lên |
+
+> [!TIP]
+> **Không có yêu cầu tìm outlier thì chọn loại khác vẫn được.** Chọn biểu đồ theo **mình muốn làm gì**, không phải theo biểu đồ nào "có đủ mọi thứ".
+
+### II.23 Đọc volcano plot — khi nào một gene "có ý nghĩa"
+
+Trục: **log2 fold change** (âm = gene giảm — downregulated, dương = gene tăng) × **p-value**.
+
+Quiz trong lớp — đọc một điểm trên volcano:
+
+- **Điểm đỏ = có ý nghĩa** khi **đáp ứng hai điều kiện cùng lúc**: p **nhỏ hơn 0.05** **và** thay đổi (log2FC) **đủ lớn**.
+- **Điểm ngoài biên** (log2FC thay đổi quá trình, nằm tít ngoài) nhưng **p quá thấp** → nhiều khi **do lỗi thống kê / data chất lượng**.
+
+> [!NOTE]
+> Mỗi điểm chỉ có hai trạng thái: **significant** hoặc **non-significant**. Volcano plot là dạng tiến hoá của dot plot, dùng để xem **effect size** — gene tăng/giảm mạnh không.
+
+### II.24 ggplot2 thực hành — xây dựng call từng bước
+
+**Dữ liệu long format** (ggplot2 cần dữ liệu dài — 3 gene × 3 sample = 9 dòng):
+
+```r
+long <- data.frame(
+  gene   = rep(c("MKI67", "CDKN2A", "EPCAM"), each = 3),
+  sample = rep(c("Tumor", "Adjacent", "Control"), 3),
+  tpm    = c(58, 12, 4, 31, 9, 2, 44, 17, 6)
+)
+
+library(ggplot2)
+cols <- c(Tumor = "red", Adjacent = "orange", Control = "blue")  # "cài đặt" màu
+```
+
+Xây call bằng cách **cộng thêm từng lớp** (thầy làm từng dòng một trong live demo):
+
+```r
+ggplot(long, aes(x = sample, y = tpm, fill = sample)) +   # data + mapping, chưa vẽ
+  geom_col() +                                             # vẽ cột, chiều cao = tpm
+  facet_wrap(~ gene, scales = "free_y") +                  # mỗi gene một panel
+  scale_fill_manual(values = cols) +                       # màu Tumor đỏ / Adjacent cam / Control xanh
+  coord_cartesian(ylim = c(0, 60)) +                       # cố định trục y
+  labs(title = "TPM", x = NULL) +                          # label
+  theme_minimal()                                          # styling
+```
+
+Chi tiết trong live demo:
+
+- **`aes()` là mapping**: `x = sample`, `y = tpm` — chưa có data thì chưa có hình. Đổi `x`/`y` cho nhau (`x = tpm, y = sample`) → cột **lật ngang**, không có gì khó hiểu.
+- **`facet_wrap`** tách từng gene một panel: nãy giờ chỉ thấy số, giờ **thấy ngay** MKI67 / CDKN2A / EpCAM **tăng quá trời quá đất ở tumor**, adjacent cũng lớn, control ít → nghi ngờ hễ tumor thì các gene này TPM cao.
+- **Màu**: đã set Tumor đỏ / Adjacent cam / Control blue ở `cols`, thêm `scale_fill_manual` → tô màu cho cột.
+- **Bẫy trục Y**: các panel có scale 0–30, 0–40, 0–60 → ép về cùng một trục (`ylim`) làm cột cao nhất **đều nhau hết** → **hơi ăn gian data**. Thầy demo: `ylim = 60` → đều; `= 100` →; `= 1000` → **mất tiêu luôn**.
+
+> [!WARNING]
+> **Đừng để bị lừa.** Có người kéo trục **hết cỡ**, rồi nói "không gene nào biểu hiện hết". Data có biểu hiện, nhưng lượng biểu hiện chỉ **vừa nhỏ** so với trục họ chọn. Kiểm tra **trục** trước khi tin **hình**.
+
+- **`theme`**: đổi label (viết hoa TPM, `x = NULL`), đổi tên label ("hello I am a figure" cũng được), **in đậm**, **canh giữa**, đổi font → `theme_minimal()` **bớt viền, bớt màu mè** → figure gọn gàng, "review hơn".
+
+### II.25 Export bằng `ggsave()` + checklist figure
+
+```r
+p <- ggplot(long, aes(x = sample, y = tpm, fill = sample)) + geom_col() + ...
+ggsave("figure.pdf", p, width = 5.4, height = 3.4)   # width/height tính theo inch
+```
+
+- **PDF cho publication**: file **vector** — phóng to hết mức chữ **không bể**, dùng cho báo chí/luận văn. Nhược: mở xem phải mở app riêng, xem không tiện.
+- **PNG cho slides**: file **pixel/raster** — dễ xem, **up Google Slides được** (PDF up lên là lỗi), cần preview nhanh.
+- **dpi**: **300** = chất lượng cao (file nặng), **72** = thấp (file nhẹ).
+- Label **dính chùm**: sửa bằng cách **lưu file rộng hơn** (width lớn hơn) hoặc **chỉnh chữ nhỏ lại** — có công cụ trong tay thì xài.
+
+Checklist trước khi nộp figure:
+
+| Mục | Yêu cầu |
+| :--- | :--- |
+| **Chủ đích** | Mỗi hành động trên code phải có chủ đích (muốn cho print, cho summary, cho review → làm thế nào) |
+| **Axis label có unit** | Mỗi trục phải có **đơn vị** và chú thích rõ ràng |
+| **Legend** | Phải có legend giải thích |
+| **Subtitle** | Thêm subtitle |
+| **Colorblind-safe** | An toàn cho người mù màu |
+| **Code + data lưu cùng nhau** | Lưu data dạng **.csv**; nếu người ta hỏi, gửi kèm **DPI / PNG** |
+| **Gửi code, không chỉ figure** | Gửi figure không → người ta hỏi "figure để đâu ra, mày vẽ hả, mày có sửa gì trong đó không?" → không có code thì **không defend được luận điểm** |
+
+> [!IMPORTANT]
+> **Reviewer nhìn figure trước khi nhìn data.** Figure và data phải trả lời **cùng một câu chuyện**.
+
 ---
 
 ## III. CODE R THỰC HÀNH (TÓM TẮT TOÀN BÀI)
@@ -513,6 +699,48 @@ summary(fit)   # slope, intercept, R-squared, p
 > [!TIP]
 > **Thứ tự bắt buộc:** mô tả → xem hình dạng → kiểm định normality → chọn test → p-value → p-adjust → correlation/regression → figure. Đi ngược thứ tự (chạy test trước khi xem hình dạng) là nguồn p-value sai phổ biến nhất.
 
+#### ggplot2 — code ra figure (Part 3)
+
+```r
+# ===== DATA: long format, one row per gene x sample =====
+long <- data.frame(
+  gene   = rep(c("MKI67", "CDKN2A", "EPCAM"), each = 3),
+  sample = rep(c("Tumor", "Adjacent", "Control"), 3),
+  tpm    = c(58, 12, 4, 31, 9, 2, 44, 17, 6)
+)
+
+# ===== MAPPING + GEOM + FACET + SCALE + AXIS + LABEL + THEME =====
+library(ggplot2)
+cols <- c(Tumor = "red", Adjacent = "orange", Control = "blue")
+
+p <- ggplot(long, aes(x = sample, y = tpm, fill = sample)) +
+  geom_col() +                                    # draw bars, height = tpm
+  facet_wrap(~ gene, scales = "free_y") +         # one panel per gene
+  scale_fill_manual(values = cols) +              # Tumor red / Adjacent orange / Control blue
+  coord_cartesian(ylim = c(0, 60)) +              # fixed axis (watch the "eat-gian" trap)
+  labs(title = "TPM", x = NULL) +
+  theme_minimal()
+
+# ===== EXPORT: PDF for publication, PNG for slides =====
+ggsave("figure.pdf", p, width = 5.4, height = 3.4)          # vector, zoom khong be
+ggsave("figure.png", p, width = 5.4, height = 3.4, dpi = 300)
+write.csv(long, "figure_data.csv", row.names = FALSE)        # luu code + data cung nhau
+
+# ===== base R: volcano tu ket qua BH =====
+plot(de$log2FC, -log10(de$adj_p), pch = 16, cex = 0.6, col = "grey30",
+     xlab = "log2FC", ylab = "-log10(adj p)")
+points(de$log2FC[de$adj_p < 0.05], -log10(de$adj_p[de$adj_p < 0.05]),
+       pch = 16, col = "red")
+abline(h = -log10(0.05), v = c(-1, 1), lty = 2, col = "red")
+
+# ===== base R: heatmap top 6 gene =====
+heatmap(heatmap_mat, Rowv = NA, Colv = NA, scale = "none",
+        margins = c(8, 8), main = "Top 6 genes")
+```
+
+> [!TIP]
+> **Động từ của ggplot2:** `geom_*` để **vẽ**, `scale_*` để **căng hình / đặt màu**, `coord_*` để **xoay/đổi trục**, `facet_*` để **chia panel**, `theme_*` để **trông**. Ba bước đầu là **data + mapping + geometry**; theme chỉ là styling.
+
 ---
 
 ## IV. Q&A TRÊN LỚP (TRÍCH)
@@ -538,6 +766,18 @@ summary(fit)   # slope, intercept, R-squared, p
 **Q: "p = 0.164 thì kết luận P4 và P2 giống nhau hay không?"**
 > **A:** "**No evidence of difference**" — không có bằng chứng có sự khác biệt. **Không** nói "hai data giống nhau". p cao không chứng minh không khác biệt.
 
+**Q: "Xuất bằng `ggsave()` có ưu điểm gì so với bấm nút Export trên RStudio?" (hỏi cuối giờ)**
+> **A:** Mỗi lần chạy script, `ggsave()` **tự lưu cho bạn luôn** — không cần mở hình ra rồi bấm nút lưu. Figure nằm trong code, chạy lại là có.
+
+**Q: "Điểm này trên volcano có ý nghĩa thống kê không?" (bạn Đăng trả lời)**
+> **A:** **Có — vì nó hiện màu đỏ.** Đỏ = p **nhỏ hơn 0.05** **và** change **đủ lớn** để xuất hiện trên plot. Hai điều kiện cùng lúc.
+
+**Q: "Điểm nằm tít ngoài biên, log2FC thay đổi quá trình?"**
+> **A:** p của nó **quá thấp** → nhiều khi **do lỗi thống kê / data chất lượng**. Mỗi điểm chỉ là significant / non-significant.
+
+**Q: "Em chọn boxplot vì nhìn thấy chữ outlier. Nếu không có outlier thì chọn cái khác được không?"**
+> **A:** **Được.** Chọn biểu đồ theo **mục đích** (ở đây là so sánh 2 nhóm). Có outlier thì boxplot có thêm error bar; không có yêu cầu outlier thì xài loại khác vẫn đúng.
+
 ---
 
 ## V. KEY TAKEAWAYS
@@ -556,7 +796,18 @@ summary(fit)   # slope, intercept, R-squared, p
 12. **Pearson theo giá trị (nhạy outlier), Spearman theo rank (robust)** → luôn chạy cả hai.
 13. **Correlation ≠ causation.** Tăng đồng biến không chứng minh A gây B.
 14. **Regression (`lm()`) lượng hóa bao nhiêu**, không chỉ "có liên quan".
-15. **Tuần sau: figure** — chuyển các kết quả này thành hình để reviewer hiểu.
+15. **Figure là bước cuối của lộ trình** (Part 3) — chuyển các kết quả đã kiểm định thành hình để reviewer hiểu.
+16. **Mục tiêu cuối không phải p-value.** p-value là kết luận của mình; figure là để **người khác hiểu**. **Reviewer nhìn figure trước khi nhìn data** — figure và data phải kể **cùng một câu chuyện**.
+17. **Viết figure bằng code:** repeatable, editable, scalable, đồng style, lưu trong **một file**. 20,000 gene không ai vẽ tay được.
+18. **Ba câu hỏi trước khi vẽ:** data là gì (continuous/integer/label) · vẽ loại biểu đồ nào · data nằm ở đâu (`x`, `y`, màu, kích cỡ). Viết ra **bằng lời** rồi mới nhờ AI.
+19. **Mỗi biểu đồ có một chức năng — chọn theo mục đích:** scatter (quan hệ điểm), line (trend), bar (số lượng), **box + error bar** (vùng tập trung + outlier + khoảng tin cậy, so sánh 2 nhóm), histogram/density/ridgeline (tần suất), violin (density + box), stacked bar (**thành phần %**), Venn (giao nhau), UMAP/t-SNE (phân loại cụm), correlation matrix, spot map (vị trí × biểu hiện), **volcano** (effect size), **heatmap** (biểu hiện per sample).
+20. **Đọc volcano đúng:** đỏ = p **< 0.05** **và** log2FC **đủ lớn** (hai điều kiện cùng lúc). Điểm nằm tít ngoài biên với p quá thấp thường **do lỗi thống kê / data chất lượng**.
+21. **ggplot2 cần long data** và call xây từng lớp: `aes()` (mapping) → `geom_*` (vẽ) → `facet_*` (chia panel) → `scale_*` (màu) → `coord_*` (trục) → `labs()` (label) → `theme_*` (style). Ba bước đầu là data + geometry; theme chỉ là styling.
+22. **Bẫy trục Y:** `ylim`/trục kéo rộng làm khác biệt **ăn gian** (cột cao nhất đều nhau) hoặc làm gene **biến mất** (`ylim = 1000`). **Đọc trục trước khi tin hình.**
+23. **Export có chủ đích:** **PDF vector** cho publication (phóng to không bể), **PNG** cho slides (PDF up slides là lỗi); `width`/`height` theo **inch**; **dpi 300** cao / **72** thấp; label dính chùm → lưu rộng hơn hoặc chữ nhỏ lại.
+24. **Checklist figure:** unit trên trục, legend, subtitle, colorblind-safe, **lưu code + data (.csv)**, **gửi code kèm figure** — không có code thì không defend được luận điểm.
+25. **Đọc code AI viết** — thầy nhắc ba lần: **phải đọc code**. AI làm bậy thì mình coi như cũng làm bậy, do **quản lý kém**.
+26. **Bài 10 (tuần sau):** git, environment, coding practice — làm code sạch và chạy reproducer trên máy khác.
 
 ---
 
@@ -569,13 +820,39 @@ Bài tập thống kê trên **Google Colab**, làm trực tiếp với data:
 3. **Rank** — Spearman, rank-based test.
 4. **Thống kê cơ bản** — `summary()`, mean, median, var, sd, khoảng giá trị điển hình.
 
-Bài tuần tiếp theo: **vẽ figure** biểu diễn data; **clustering + PCA** là phần của **Đức Anh**.
+**Bài tập graphics (Part 3)** — cùng notebook, **chạy chơi chơi thôi**: chạy để biết **count matrix của mình làm được những gì** — vẽ được **volcano**, vẽ được **heatmap**, đọc được code từng dòng.
+
+Notebook: [lecture-09_r_statistics_graphics_practice.ipynb](https://colab.research.google.com/drive/1cFqsV019-grnp-YLH4FH0pX4sUd6nf15?usp=sharing) ([local](./lecture-09_r_statistics_graphics_practice.ipynb)) — **Statistics part** làm mục 1–4 với data thật, **Graphics part** vẽ volcano + heatmap từ đúng những gene đã tính.
+
+**Lấy dữ liệu trước khi chạy — `counts_annotated.tsv`** (39,376 gene × 12 sample; cột `GeneID`, `Symbol`, rồi `PC9_Control_1 … PC9GR_Apatinib_3`; 1,997,013 bytes, md5 `fbd95ecec69b903a78f9975b2818045f`).
+
+- **Nguồn:** [counts_annotated.tsv trên Google Drive](https://drive.google.com/file/d/1Ym9S2vvbuTbAWq2mKFlQfLxLEboX2A1-/view?usp=sharing)
+- **Option A — tải trong runtime:** chạy cell này rồi chạy notebook từ trên xuống:
+
+```r
+download.file("https://drive.google.com/uc?export=download&id=1Ym9S2vvbuTbAWq2mKFlQfLxLEboX2A1-",
+              "counts_annotated.tsv")
+cat("bytes:", file.info("counts_annotated.tsv")$size, "\n")
+```
+
+- **Option B — upload từ máy:** tải file trong browser → mở panel **Files** (sidebar trái) → **⋮** → **Upload to notebook** → file nằm ở home folder của runtime. Đổi tên thành `counts_annotated.tsv` nếu browser lưu là `counts_annotated (1).tsv`.
+
+Cả hai cách đều chạy cell y hệt — các cell đọc file **by name, không có path**.
+
+Kết quả đã kiểm chứng trong notebook (đồ để đối chiếu khi chạy):
+
+- **17,860 gene** giữ lại (count ≥ 10 ở ≥ 3 sample), 21,516 gene bị loại.
+- **Volcano PC9 (control vs apatinib):** chỉ **2 gene** qua BH — **NCF4** (log2FC −1.04, adj p 0.0154) và **ANXA10** (log2FC −2.63, adj p 0.0456), cả hai **giảm** trong apatinib, nằm góc trên bên trái. Đám mây gene nằm gần x = 0, y = 0 — đa số gene không nhúc nhích.
+- **Heatmap top 6 gene (6 × 6):** NCF4 ~6.1 vs ~5.0, ANXA10 ~7.9 vs ~5.2 — **đậm bên control, nhạt bên apatinib**; màu là `log2(count + 1)`, đúng 6 hàng đó là các điểm đỏ ở mép trái volcano.
 
 > [!NOTE]
-> **Cột mốc bài 08 → bài 09:** Bài 08 cho ra **count matrix**. Bài 09 dạy cách hỏi "con số này có ý nghĩa chưa". Bài 10 (tuần sau) dạy cách **vẽ** để người khác đọc được ý nghĩa đó.
+> **Clustering + PCA** là phần của **Đức Anh** (UMAP/t-SNE đã giới thiệu ở Part 3).
+
+> [!NOTE]
+> **Cột mốc bài 08 → bài 09 → bài 10:** Bài 08 cho ra **count matrix**. Bài 09 (Part 1–2) dạy cách hỏi "con số này có ý nghĩa chưa". Bài 09 **Part 3** dạy cách **vẽ** để người khác đọc được ý nghĩa đó. Bài 10 dạy cách làm việc chuyên nghiệp: **git, environment, coding practice**.
 
 ---
 
 > [!NOTE]
-> **Disclaimer:** Tài liệu học tập này được tổng hợp và biên soạn bởi Antigravity dựa trên nội dung transcript của khóa học (Part 1 & Part 2). Tài liệu phục vụ mục đích học tập và tham khảo.
+> **Disclaimer:** Tài liệu học tập này được tổng hợp và biên soạn bởi Antigravity dựa trên nội dung transcript của khóa học (Part 1, 2 & 3). Tài liệu phục vụ mục đích học tập và tham khảo.
 > Nếu còn thiếu xót, xin anh/chị vui lòng **comment** tại tab **[Issue](https://github.com/luuloi/Fighting_Cancer_with_Transcriptomics/issues)** trong Github. Xin chân thành cảm ơn.
