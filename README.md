@@ -125,6 +125,30 @@
   - [Part 2](https://www.youtube.com/live/oVkNUDqU1PU?si=8GL1u71SpoPKqebn).
 - Study notes: [`lecture-08_study-notes`](./lecture-08/lecture-08_study-notes.md).
 
+### Lecture 11: Input Data, Normalization & PCA – Count Matrix, Median-of-Ratios, Data Transformation & PCA [Đức – 15/11/2026]
+
+- Quizzes and homework: [Colab Notebook](https://colab.research.google.com/drive/1E5RrfwmMMf7YuZyCfAm3VuXfy3OJL7OP?usp=sharing).
+- [Youtube recording](https://www.youtube.com/live/8TXTnbBsIic?si=ejpiky2TfwYWQmiV).
+- Study notes: [`lecture-11_study-notes`](./lecture-11/lecture-11_study-notes.md).
+
+### Lecture 12: Differential Expression (DESeq2), Volcano & Heatmaps [Son – TBD]
+
+- Quizzes and homework: [Colab Notebook](https://colab.research.google.com/drive/1Z2wWKx7ClhytS7Rcq6Ln-wLuik-GPecn?usp=sharing).
+- Lecture slides:
+  - [PDF](https://drive.google.com/file/d/1yH9zHgkjO-4bmxRcORlEed77OEh-muir/view?usp=drive_link).
+  - [PPTX](https://docs.google.com/presentation/d/1Iz_qas9FXSVWg494mGQDNu77ybfzVYyt/edit?usp=drive_link&ouid=103569893297275501178&rtpof=true&sd=true).
+- [Youtube recording](https://www.youtube.com/live/f3fXjtr9DuQ?si=6CizWwQneazwEaxz).
+- Study notes: [`lecture-12_study-notes`](./lecture-12/lecture-12_study-notes.md).
+
+### Lecture 13: Functional Enrichment (GO/KEGG) & GSEA [Dr. Loi, Phong – TBD]
+
+- Quizzes and homework: [Colab Notebook](https://colab.research.google.com/drive/1Ukv9GoWJDiBSNiP5DCN0v004W6nnjXlN?usp=sharing).
+- Lecture slides:
+  - [PDF](TBD).
+  - [PPTX](TBD).
+- [Youtube recording](https://www.youtube.com/live/zV2hLh4ir-Q?si=mJHLADnTJo3Qxmzr).
+- Study notes: [`lecture-13_study-notes`](./lecture-13/lecture-13_study-notes.md).
+
 ## MODULE III: Introduction to Single-cell RNA-seq
 
 ## MODULE IV: Intronduction to Spatial Transcriptomics
