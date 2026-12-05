@@ -131,7 +131,7 @@
 - [Youtube recording](https://www.youtube.com/live/8TXTnbBsIic?si=ejpiky2TfwYWQmiV).
 - Study notes: [`lecture-11_study-notes`](./lecture-11/lecture-11_study-notes.md).
 
-### Lecture 12: Differential Expression (DESeq2), Volcano & Heatmaps [Son – TBD]
+### Lecture 12: Differential Expression (DESeq2), Volcano & Heatmaps [Son – 18/11/2026]
 
 - Quizzes and homework: [Colab Notebook](https://colab.research.google.com/drive/1Z2wWKx7ClhytS7Rcq6Ln-wLuik-GPecn?usp=sharing).
 - Lecture slides:
@@ -140,7 +140,7 @@
 - [Youtube recording](https://www.youtube.com/live/f3fXjtr9DuQ?si=6CizWwQneazwEaxz).
 - Study notes: [`lecture-12_study-notes`](./lecture-12/lecture-12_study-notes.md).
 
-### Lecture 13: Functional Enrichment (GO/KEGG) & GSEA [Dr. Loi, Phong – TBD]
+### Lecture 13: Functional Enrichment (GO/KEGG) & GSEA [Dr. Loi, Phong – 22/11/2026]
 
 - Quizzes and homework: [Colab Notebook](https://colab.research.google.com/drive/1Ukv9GoWJDiBSNiP5DCN0v004W6nnjXlN?usp=sharing).
 - Lecture slides:
@@ -148,6 +148,29 @@
   - [PPTX](TBD).
 - [Youtube recording](https://www.youtube.com/live/zV2hLh4ir-Q?si=mJHLADnTJo3Qxmzr).
 - Study notes: [`lecture-13_study-notes`](./lecture-13/lecture-13_study-notes.md).
+
+### Lecture 14: Survival Analysis [Như Quỳnh – 25/11/2026]
+
+- Lecture slides:
+  - [PDF](https://drive.google.com/file/d/1wEzyPan33gjTfOxvTW1bIkCnKAzZIyAm/view?usp=sharing).
+  - [PPTX](https://docs.google.com/presentation/d/1tvucoRN_c5ZM73EZAT_8lVKKB-w0DP2m/edit?usp=drive_link&ouid=103569893297275501178&rtpof=true&sd=true).
+- [Youtube recording](https://www.youtube.com/live/AAiOpJZ9sK0?si=UfUY9ClrGnw1dlb1).
+- Study notes: [`lecture-14_study-notes`](./lecture-14/lecture-14_study-notes.md).
+
+### Lecture 15: Bulk Deconvolution with Single-Cell References [Lê Quỳnh – 29/11/2026]
+
+- Quizzes and homework: [Colab Notebook](https://colab.research.google.com/drive/19fwEVRysM1i8Nh7htWa0y0wAZkmcedz3?usp=sharing).
+- Lecture slides:
+  - [PDF](https://drive.google.com/file/d/1C6Vp3XNbsGdTgZivyA7RbLCVndzazmaX/view?usp=sharing).
+- [Youtube recording](https://www.youtube.com/live/FgblPu3wzYY?si=PJ7Xo6-DwMY1oli1).
+- Study notes: [`lecture-15_study-notes`](./lecture-15/lecture-15_study-notes.md).
+
+### Lecture 16: Literature Analysis & Biological Interpretation [Phong – 02/12/2026]
+
+- Quizzes and homework: [Colab Notebook](TBD).
+- [Lecture slides](https://mashxp.github.io/Spatial_Transcriptomics_Course/FCWT_2026/lecture-16/lecture-16_slides.html).
+- [Youtube recording](https://www.youtube.com/live/upGmv_rC3ds?si=-ZYi6vkOYrNeb_ej).
+- Study notes: [`lecture-16_study-notes`](./lecture-16/lecture-16_study-notes.md).
 
 ## MODULE III: Introduction to Single-cell RNA-seq
 
