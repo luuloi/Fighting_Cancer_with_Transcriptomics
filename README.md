@@ -144,8 +144,8 @@
 
 - Quizzes and homework: [Colab Notebook](https://colab.research.google.com/drive/1Ukv9GoWJDiBSNiP5DCN0v004W6nnjXlN?usp=sharing).
 - Lecture slides:
-  - [PDF](TBD).
-  - [PPTX](TBD).
+  - [PDF](https://drive.google.com/file/d/1G-HpaBghLWg7b9F4h-ZMuyYaNBaJD4fr/view).
+  - [PPTX](https://drive.google.com/file/d/1-xS7zXpOkJQpiPEh4dvpHCuC2XjkhAdE/view).
 - [Youtube recording](https://www.youtube.com/live/zV2hLh4ir-Q?si=mJHLADnTJo3Qxmzr).
 - Study notes: [`lecture-13_study-notes`](./lecture-13/lecture-13_study-notes.md).
 
@@ -171,6 +171,13 @@
 - [Lecture slides](https://mashxp.github.io/Spatial_Transcriptomics_Course/FCWT_2026/lecture-16/lecture-16_slides.html).
 - [Youtube recording](https://www.youtube.com/live/upGmv_rC3ds?si=-ZYi6vkOYrNeb_ej).
 - Study notes: [`lecture-16_study-notes`](./lecture-16/lecture-16_study-notes.md).
+
+### Lecture 17: Midterm examination [Dr. Loi – 06/12/2026]
+
+- [Lecture slides (PPTX)](https://drive.google.com/file/d/1kH010n8XaFgvBwCbQQVwDfd5H2ywsFev/view).
+- [Lecture slides (PDF)](https://drive.google.com/file/d/15oqhIj4xwztgDCss7JONkluuPe3PT030/view).
+- [Youtube recording](https://www.youtube.com/live/bZ4dmbfwoUs?si=Pr4EokbogbH_z8KP).
+- Study notes: [`lecture-17_study-notes`](./lecture-17/lecture-17_study-notes.md).
 
 ## MODULE III: Introduction to Single-cell RNA-seq
 
