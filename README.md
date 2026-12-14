@@ -167,7 +167,6 @@
 
 ### Lecture 16: Literature Analysis & Biological Interpretation [Phong – 02/12/2026]
 
-- Quizzes and homework: [Colab Notebook](TBD).
 - [Lecture slides](https://mashxp.github.io/Spatial_Transcriptomics_Course/FCWT_2026/lecture-16/lecture-16_slides.html).
 - [Youtube recording](https://www.youtube.com/live/upGmv_rC3ds?si=-ZYi6vkOYrNeb_ej).
 - Study notes: [`lecture-16_study-notes`](./lecture-16/lecture-16_study-notes.md).
