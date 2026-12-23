@@ -180,6 +180,13 @@
 
 ## MODULE III: Introduction to Single-cell RNA-seq
 
+### Lecture 18: Single-Cell Technology, Flow Sorting & Upstream Cell Ranger Pipeline [Dr. Loi & Đức – 20/12/2026]
+
+- Quizzes and homework: [Colab Notebook](https://colab.research.google.com/drive/1lPaH_D7Kiv5GwpMUdZhvtg7ryvEdWhvF?usp=sharing).
+- Lecture slides: [PDF](./lecture-18/Single_Cell_Transcriptomics.pdf) (cũng trên [Drive](https://drive.google.com/drive/folders/13yt-ACfYhvt79P7wc7HMlf9G_yuEVs6u), folder `L18_2026_12_20`).
+- [Youtube recording](https://www.youtube.com/live/KcwCwFPo0qI?si=TMQTeM-5GU1CTbcH).
+- Study notes: [`lecture-18_study-notes`](./lecture-18/lecture-18_study-notes.md).
+
 ## MODULE IV: Intronduction to Spatial Transcriptomics
 
 ## MODULE V: Fighting Cancer with Transcriptomics
