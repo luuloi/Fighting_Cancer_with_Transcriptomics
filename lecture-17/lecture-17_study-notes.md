@@ -3,7 +3,7 @@
 - **Khóa học:** From Bulk & scRNA-seq to Spatial Transcriptomics for Fighting Cancer 2026
 - **Buổi học:** Lecture 17 — Thi giữa kỳ (ôn Module I–II: lập trình & bulk analysis)
 - **Ngày:** 06/12/2026
-- **Giảng viên:** Dr. Loi (hỗ trợ: Phong, Quỳnh — điền bảng, chấm thi cùng học viên)
+- **Giảng viên:** Dr. Lợi (hỗ trợ: Phong, Quỳnh — điền bảng, chấm thi cùng học viên)
 - **Link bài giảng (YouTube):** [Midterm examination](https://www.youtube.com/live/bZ4dmbfwoUs?si=Pr4EokbogbH_z8KP)
 - **Transcript gốc:** [`FCWT_2026_L17 Midterm examination.txt`](../_transcripts/FCWT_2026_L17%20Midterm%20examination.txt)
 
@@ -168,7 +168,7 @@ Cấu trúc gen: số 1 promoter (chứa TATA box nằm phía trước), số 2 
 
 ## III. Tổng hợp Hỏi - Đáp trong lớp (Q&A Session)
 
-- **Lịch học:** lý thuyết chủ nhật (Dr. Loi rảnh chủ nhật; thứ tư Loi dạy lớp data science cao học bên Khoa học Tự nhiên), thực hành thứ tư do Phong và Quỳnh bố trí — dành cho anh chị em bác sĩ muốn học lý thuyết và được trả lời thắc mắc trực tiếp.
+- **Lịch học:** lý thuyết chủ nhật (Dr. Lợi rảnh chủ nhật; thứ tư Loi dạy lớp data science cao học bên Khoa học Tự nhiên), thực hành thứ tư do Phong và Quỳnh bố trí — dành cho anh chị em bác sĩ muốn học lý thuyết và được trả lời thắc mắc trực tiếp.
 - **Đề thi:** lấy lại đề cũ 2–3 năm trước vì bản AI làm lại quá dài; 13/80 câu chọn ngẫu nhiên, mục tiêu ôn lại chứ không bắt học thuộc.
 - **Tiến độ khóa:** đã đi 2/5 module (lập trình + bulk analysis); còn single cell, spatial và các seminar báo cáo chuyên môn.
 - **Đọc hình:** mọi người đã rành volcano/heatmap/GO/pathway từ các buổi trước — bài chỉ xác nhận lại.

@@ -2,7 +2,7 @@
 
 - **Khóa học:** FROM BULK & scRNA-SEQ TO SPATIAL TRANSCRIPTOMICS for FIGHTING CANCER 2026
 - **Module:** MODULE II — Introduction to Bulk RNA-seq
-- **Giảng viên:** Dr. Loi, Phong
+- **Giảng viên:** Dr. Lợi, Phong
 - **Link bài giảng (YouTube):** [Part 1](https://www.youtube.com/live/zV2hLh4ir-Q?si=mJHLADnTJo3Qxmzr)
 
 ## Glossary (Bảng tra cứu thuật ngữ chuyên ngành)
@@ -32,7 +32,7 @@
 
 ## I. Tổng quan bài học (Overview & Objectives)
 
-Lecture 13 nối tiếp phần Differential Expression (DESeq2, Volcano Plot, Heatmap) bằng bước diễn giải sinh học: các gene tăng/giảm biểu hiện có liên quan đến chức năng, quá trình sinh học hay pathway nào? Buổi học gồm hai phần: lý thuyết/origin của enrichment analysis do Dr. Loi trình bày, và thực hành R/Colab do Phong hướng dẫn.
+Lecture 13 nối tiếp phần Differential Expression (DESeq2, Volcano Plot, Heatmap) bằng bước diễn giải sinh học: các gene tăng/giảm biểu hiện có liên quan đến chức năng, quá trình sinh học hay pathway nào? Buổi học gồm hai phần: lý thuyết/origin của enrichment analysis do Dr. Lợi trình bày, và thực hành R/Colab do Phong hướng dẫn.
 
 **Phạm vi bài học:**
 
@@ -73,7 +73,7 @@ Volcano Plot dùng để nhìn nhanh DEG theo hai trục: mức thay đổi và 
 
 ### 3. Vì sao t-test đơn giản chưa đủ cho dữ liệu RNA-seq?
 
-Trong transcript, Dr. Loi dùng ví dụ so sánh mean giữa hai nhóm để chỉ ra t-test đơn giản có thể gây diễn giải chưa công bằng khi nhìn qua nhiều gene với scale, variance, và bản chất dữ liệu count khác nhau.
+Trong transcript, Dr. Lợi dùng ví dụ so sánh mean giữa hai nhóm để chỉ ra t-test đơn giản có thể gây diễn giải chưa công bằng khi nhìn qua nhiều gene với scale, variance, và bản chất dữ liệu count khác nhau.
 
 **Vấn đề minh họa:**
 
@@ -144,7 +144,7 @@ GSEA dùng **toàn bộ gene** đã xếp hạng theo thống kê (ví dụ sign
 
 - **Enrichment không phải chứng minh nhân quả.** Một pathway có FDR thấp chỉ cho thấy sự giàu có thống kê của gene set trong dữ liệu.
 - **Cần bối cảnh sinh học.** Chọn pathway liên quan câu hỏi nghiên cứu, mô hình, thuốc, mô, loại tế bào.
-- **Không giấu kết quả khó giải thích.** Trong transcript, Dr. Loi nhấn mạnh không nên loại bỏ các pathway "khó giải thích" chỉ vì chưa hiểu; cần báo cáo trung thực và tập trung diễn giải phần có bằng chứng.
+- **Không giấu kết quả khó giải thích.** Trong transcript, Dr. Lợi nhấn mạnh không nên loại bỏ các pathway "khó giải thích" chỉ vì chưa hiểu; cần báo cáo trung thực và tập trung diễn giải phần có bằng chứng.
 - **Kiểm tra gene đóng góp.** Xem leading-edge genes (GSEA) hoặc gene overlap (ORA) để biết pathway được kéo bởi gene nào.
 - **Có thể cần validation.** qPCR, Western blot, thí nghiệm chức năng, hoặc dataset độc lập.
 

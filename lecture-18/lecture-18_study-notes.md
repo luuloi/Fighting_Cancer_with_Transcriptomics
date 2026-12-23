@@ -6,7 +6,7 @@
 - **Giảng viên:** Dr. Lợi (phần lý thuyết) & Anh Đức (phần thực hành Cell Ranger - phụ trách 4 bài single cell)
 - **Link bài giảng (YouTube):** [Single-Cell Technology, Flow Sorting & Upstream Cell Ranger Pipeline](https://www.youtube.com/live/KcwCwFPo0qI)
 - **Transcript gốc:** [`FCWT_2026_L18 Single-Cell Technology, Flow Sorting & Upstream Cell Ranger Pipeline.txt`](../_transcripts/FCWT_2026_L18%20Single-Cell%20Technology,%20Flow%20Sorting%20%26%20Upstream%20Cell%20Ranger%20Pipeline.txt)
-- **Lecture slides:** [`Single_Cell_Transcriptomics.pdf`](./Single_Cell_Transcriptomics.pdf) — slide gốc của Friederike Dündar (Applied Bioinformatics Core, Weill Cornell Medicine, 17/03/2020), được Dr. Loi chọn vì vẫn đầy đủ và phù hợp hướng ứng dụng/phân tích thay vì đào sâu thuật toán.
+- **Lecture slides:** [`Single_Cell_Transcriptomics.pdf`](./Single_Cell_Transcriptomics.pdf) — slide gốc của Friederike Dündar (Applied Bioinformatics Core, Weill Cornell Medicine, 17/03/2020), được Dr. Lợi chọn vì vẫn đầy đủ và phù hợp hướng ứng dụng/phân tích thay vì đào sâu thuật toán.
 
 ---
 
@@ -62,10 +62,10 @@
 
 ## I. Tổng quan bài học (Overview & Objectives)
 
-- **Phạm vi:** Buổi học mở Module III — Introduction to Single-cell RNA-seq. Phần lý thuyết (Dr. Loi) đi qua phần 1 (why single cell), phần 2 (how to sequence the single-cell transcriptome) và một ít của phần 3 (processing overview) theo slide Dündar 2020; phần thực hành (Đức) Cover bước upstream: cài Cell Ranger, tải FASTQ/reference genome, chạy `cellranger count`.
+- **Phạm vi:** Buổi học mở Module III — Introduction to Single-cell RNA-seq. Phần lý thuyết (Dr. Lợi) đi qua phần 1 (why single cell), phần 2 (how to sequence the single-cell transcriptome) và một ít của phần 3 (processing overview) theo slide Dündar 2020; phần thực hành (Đức) Cover bước upstream: cài Cell Ranger, tải FASTQ/reference genome, chạy `cellranger count`.
 - **Kiến thức nền:** Đã học xong Module I (batch script, R plotting) và Module II (bulk RNA-seq: count matrix gen × mẫu, normalization, DEG). Slide gốc là bài giảng Single Cell Transcriptomics của Friederike Dündar (ABC, Weill Cornell Medicine, 2020).
 - **Mục tiêu buổi học:** (1) hiểu vì sao bulk RNA-seq không đủ và phải đo từng tế bào đơn; (2) nắm các kỹ thuật wet lab: manual isolation vs droplet-based, trade-off sensitivity/quantity, cấu trúc barcode/UMI; (3) cài và chạy được Cell Ranger từ file FASTQ công khai để sinh count matrix.
-- **Lộ trình module (Dr. Loi công bố đầu buổi):** ngoài phân tích biểu hiện, sẽ học thêm suy luận CNV (tế bào ung thư aneuploid về số nhiễm sắc thể), cell–cell interaction, trajectory/pseudotime và RNA velocity; trọng tâm nghiêng về ung thư nhưng không chỉ riêng ung thư (nhiều phần về miễn dịch).
+- **Lộ trình module (Dr. Lợi công bố đầu buổi):** ngoài phân tích biểu hiện, sẽ học thêm suy luận CNV (tế bào ung thư aneuploid về số nhiễm sắc thể), cell–cell interaction, trajectory/pseudotime và RNA velocity; trọng tâm nghiêng về ung thư nhưng không chỉ riêng ung thư (nhiều phần về miễn dịch).
 - **Tài nguyên:** slide [`Single_Cell_Transcriptomics.pdf`](./Single_Cell_Transcriptomics.pdf); notebook Google Colab và file Jupyter gửi qua nhóm Zalo (link Colab chỉ sống 24 giờ); dataset là một mẫu của bài báo mà anh Đức phụ trách, dùng để reproduce các kết quả QC về sau.
 
 ---

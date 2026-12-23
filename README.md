@@ -6,7 +6,7 @@
 
 ## MODULE I: Computational Statistical Preparation
 
-### Lecture 01:  Course Introduction [Dr. Loi – 20/09/2026]
+### Lecture 01:  Course Introduction [Dr. Lợi – 20/09/2026]
 
 - Study notes: [L01_Study_Notes](./lecture-01/L01_Study_Notes.md).
 - Lecture slides: 
@@ -81,7 +81,7 @@
 
 ## MODULE II: Introduction to Bulk RNA-seq
 
-### Lecture 03: Bulk RNA-seq Foundations & Experimental Design [Dr. Loi – 27/09/2026]
+### Lecture 03: Bulk RNA-seq Foundations & Experimental Design [Dr. Lợi – 27/09/2026]
 
 - Study notes: [L03_Study_Notes](./lecture-03/L03_Study_Notes.md).
 - Lecture slides:
@@ -90,7 +90,7 @@
     - [PPTX](https://docs.google.com/presentation/d/18CqBaW4ozymCpRSEfBKzCnwlSOldgUPY/edit?usp=drive_link&ouid=103569893297275501178&rtpof=true&sd=true).
 - [Youtube recording](https://www.youtube.com/live/K_igEd_3sWA?si=qYm8JzNXNUDeP9MU).
 
-### Lecture 03: Bulk RNA-seq Foundations & Experimental Design (cont.) [Dr. Loi – 04/10/2026]
+### Lecture 03: Bulk RNA-seq Foundations & Experimental Design (cont.) [Dr. Lợi – 04/10/2026]
 
 - Study notes: [L03_Study_Notes](./lecture-03/L03_Study_Notes.md).
 - Lecture slides:
@@ -99,7 +99,7 @@
     - [PPTX](https://docs.google.com/presentation/d/18CqBaW4ozymCpRSEfBKzCnwlSOldgUPY/edit?usp=drive_link&ouid=103569893297275501178&rtpof=true&sd=true).
 - [Youtube recording](https://www.youtube.com/live/-hZBZiq2mCw?si=AbHbEtOo0OK4sZ8y).
 
-### Lecture 03: Bulk RNA-seq Foundations & Experimental Design (Part 3) [Dr. Loi – 11/10/2026]
+### Lecture 03: Bulk RNA-seq Foundations & Experimental Design (Part 3) [Dr. Lợi – 11/10/2026]
 
 - Study notes: [L03_Study_Notes](./lecture-03/L03_Study_Notes.md).
 - Lecture slides:
@@ -140,7 +140,7 @@
 - [Youtube recording](https://www.youtube.com/live/f3fXjtr9DuQ?si=6CizWwQneazwEaxz).
 - Study notes: [`lecture-12_study-notes`](./lecture-12/lecture-12_study-notes.md).
 
-### Lecture 13: Functional Enrichment (GO/KEGG) & GSEA [Dr. Loi, Phong – 22/11/2026]
+### Lecture 13: Functional Enrichment (GO/KEGG) & GSEA [Dr. Lợi, Phong – 22/11/2026]
 
 - Quizzes and homework: [Colab Notebook](https://colab.research.google.com/drive/1Ukv9GoWJDiBSNiP5DCN0v004W6nnjXlN?usp=sharing).
 - Lecture slides:
@@ -171,7 +171,7 @@
 - [Youtube recording](https://www.youtube.com/live/upGmv_rC3ds?si=-ZYi6vkOYrNeb_ej).
 - Study notes: [`lecture-16_study-notes`](./lecture-16/lecture-16_study-notes.md).
 
-### Lecture 17: Midterm examination [Dr. Loi – 06/12/2026]
+### Lecture 17: Midterm examination [Dr. Lợi – 06/12/2026]
 
 - [Lecture slides (PPTX)](https://drive.google.com/file/d/1kH010n8XaFgvBwCbQQVwDfd5H2ywsFev/view).
 - [Lecture slides (PDF)](https://drive.google.com/file/d/15oqhIj4xwztgDCss7JONkluuPe3PT030/view).
@@ -180,10 +180,10 @@
 
 ## MODULE III: Introduction to Single-cell RNA-seq
 
-### Lecture 18: Single-Cell Technology, Flow Sorting & Upstream Cell Ranger Pipeline [Dr. Loi & Đức – 20/12/2026]
+### Lecture 18: Single-Cell Technology, Flow Sorting & Upstream Cell Ranger Pipeline [Dr. Lợi & Đức – 20/12/2026]
 
 - Quizzes and homework: [Colab Notebook](https://colab.research.google.com/drive/1lPaH_D7Kiv5GwpMUdZhvtg7ryvEdWhvF?usp=sharing).
-- Lecture slides: [PDF](./lecture-18/Single_Cell_Transcriptomics.pdf) (cũng trên [Drive](https://drive.google.com/drive/folders/13yt-ACfYhvt79P7wc7HMlf9G_yuEVs6u), folder `L18_2026_12_20`).
+- Lecture slides: [PDF](https://drive.google.com/file/d/1R2FONsqYB8kSagrlpbw2MZq5rixl_Rzc/view?usp=drive_link) (Drive folder `L18_2026_12_20`).
 - [Youtube recording](https://www.youtube.com/live/KcwCwFPo0qI?si=TMQTeM-5GU1CTbcH).
 - Study notes: [`lecture-18_study-notes`](./lecture-18/lecture-18_study-notes.md).
 
